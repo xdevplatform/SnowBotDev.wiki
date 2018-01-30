@@ -251,10 +251,10 @@ For example, the following Quick Reply option has a description with the ```SnoC
 
 ```
   option = {}
-	option['label'] = "#{BOT_CHAR} Request snow report"
-	option['description'] = 'SnoCountry.com reports for select areas.'
-	option['metadata'] = 'snow_report'
-	options << option
+  option['label'] = "#{BOT_CHAR} Request snow report"
+  option['description'] = 'SnoCountry.com reports for select areas.'
+  option['metadata'] = 'snow_report'
+  options << option
 ```
 
 Attempting to create this Welcome Message/Quick Reply results in the following error:
