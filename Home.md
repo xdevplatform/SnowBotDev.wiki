@@ -96,7 +96,7 @@ If you haven't already, subscribe your consumer web app using the [Account Activ
 To build out the client-side of a Twitter chatbot, you need to deploy a web app with an endpoint to handle incoming webhook events. For this project, the ```https://snowbotdev.herokuapp.com/snowbot``` endpoint was registered with Twitter using the [Account Activity API](TODO): 
 
 + Twitter will POST all Account Activity webhook events to https://snowbotdev.herokuapp.com/snowbot. The event will come in the form of a JSON object. 
-+ Twitter will also make a GET request to the https://snowbotdev.herokuapp.com/snowbot endpoint when sends a Challenge-Response Check (CRC) event.
++ Twitter will also make a GET request to the https://snowbotdev.herokuapp.com/snowbot endpoint when it sends a Challenge-Response Check (CRC) event.
 
 These two routes are required, and you also have the option to a web app home page as well. When building a Sinatra app, this means building a *controller* that is mapped to the https://snowbotdev.herokuapp.com/snowbot endpoint with these methods:
 
@@ -128,7 +128,7 @@ end
 
 While this example chatbot was developed, it was deployed in two places: a local (private) laptop server during initial development and later a public cloud-based server when the code had matured enough.
 
-The cloud-based host was the easiest server to stand up, and there are many services that provide remote servers for hosting your web app. For this tutorial, the SnowBot was deployed on Heroku. The Heroku web app is synched with the Snowbotdev GitHub repository, and deploying code updates is painless. Authentication token and app options are set in the web app's Settings on Heroku.
+The cloud-based host was the easiest server to stand up, and there are many services that provide remote servers for hosting your web app. For this tutorial, the SnowBot was deployed on Heroku. The Heroku web app is synched with the SnowBotDev GitHub repository, and deploying code updates is painless. Authentication token and app options are set in the web app's Settings on Heroku.
 
 During initial development, the web app was hosted by a local/private server on a laptop. This set-up had more complicated network details to work out. The complication was enabling the Twitter Account Activity API to post webhook events to the laptop's private server. This hurdle was cleared by using a port forwarding ('tunneling') service that provides a public URL associated with your private server.
 
