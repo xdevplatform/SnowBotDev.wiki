@@ -48,7 +48,7 @@ This example bot has the following features:
   * Provides snow resort reports for a set list of 20 ski resorts using http://www.snocountry.com/.
 * Supports a simple bot navigation framework with common ```help```, ```about```, and ```back``` actions.
 
-![](https://github.com/jimmoffitt/SnowBotDev/blob/master/docs/screenshots/snowbot_features.jpg)
+![](https://github.com/twitterdev/SnowBotDev/blob/master/docs/screenshots/snowbot_features.jpg)
 
 A fundamental component of any chatbot system is a web app that reacts to Twitter webhooks and manages 'business' logic for reacting to incoming messages. The material below is organized into several sections including tips on getting started with these APIs and overviews of implementing these bot features. 
 
@@ -63,7 +63,7 @@ First off, if you haven't reviewed the Direct Message and Account Activity API d
 + [Direct Message API](https://developer.twitter.com/en/docs/direct-messages/api-features)
 + [Account Activity API](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/overview)
 
-If you are new to building bots with these APIs, please check out our [Accounty Activity Playbook](TODO). 
+If you are new to building bots with these APIs, please check out our [Account Activity Playbook](https://developer.twitter.com/en/docs/tutorials/customer-engagement-application-playbook). 
 
 As described in detail [HERE](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/guides/getting-started-with-webhooks), there are several steps of getting started with developing Twitter chatbots: 
 
@@ -82,12 +82,12 @@ As you develop your chatbot, you'll need to set-up the Account Activity plumbing
 
 Below are links to two Ruby scripts in support of the SnowBot project. If you are developing in Node, then check out [these helper scripts](TODO).
 
-* See [this script](https://github.com/jimmoffitt/SnowBotDev/blob/master/scripts/setup_webhooks.rb) to help with setting up your Account Activity access.
-* See [this script](https://github.com/jimmoffitt/SnowBotDev/blob/master/scripts/setup_welcome_messages.rb) to help with managing your Welcome Messages. "As an AA API client, I need to a tool to update my default Welcome Message. I need to set one up to get started, and also will update it as my bot evolves and add new features." 
+* See [this script](https://github.com/twitterdev/SnowBotDev/blob/master/scripts/setup_webhooks.rb) to help with setting up your Account Activity access.
+* See [this script](https://github.com/twitterdev/SnowBotDev/blob/master/scripts/setup_welcome_messages.rb) to help with managing your Welcome Messages. "As an AA API client, I need to a tool to update my default Welcome Message. I need to set one up to get started, and also will update it as my bot evolves and add new features." 
 
 ## Building webhook consumer <a id="webhook-consumer" class="tall">&nbsp;</a>
 
-At the highest level, there are two main components of a Twitter chatbot: Twitter Account Activity API and the webhook events it sends, and the [client-side web app](https://snowbotdev.herokuapp.com/) that receives these events and responds with Direct Messages. This section will outline what that web app looks like when using the Ruby/Sinatra framework.
+At the highest level, there are two main components of a Twitter chatbot: Twitter's Account Activity API and the webhook events it sends, and the [client-side web app](https://snowbotdev.herokuapp.com/) that receives these events and responds with Direct Messages. This section will outline what that web app looks like when using the Ruby/Sinatra framework.
 
 If you haven't already, subscribe your consumer web app using the [Account Activity API](TODO).
 
@@ -173,11 +173,11 @@ The Ruby code for generating the CRC response hash looks like this:
   end
 ```
 
-To see the Sinatra controller that runs the Snow Bot, [checkout SnowBotDev/app/controllers/snow_bot_dev_app.rb](https://github.com/jimmoffitt/SnowBotDev/blob/master/app/controllers/snow_bot_dev_app.rb).
+To see the Sinatra controller that runs the Snow Bot, [checkout SnowBotDev/app/controllers/snow_bot_dev_app.rb](https://github.com/twitterdev/SnowBotDev/blob/master/app/controllers/snow_bot_dev_app.rb).
 
 ## Create a default Welcome Message
 
-One of the first steps when deploying a chatbot is using the Direct Message API to set a default Welcome Message. To get started, be sure to read our [documentation on setting the default Welcome Message](https://developer.twitter.com/en/docs/direct-messages/welcome-messages/guides/setting-default-welcome-message). As described there, the first step is creating a Welcome Message and retrieving its Message ID. The second step is creating a Welcome Message Rule using that Message ID. This [Welcome Message script](https://github.com/jimmoffitt/SnowBotDev/blob/master/scripts/setup_welcome_messages.rb) can help you automate those two steps.
+One of the first steps when deploying a chatbot is using the Direct Message API to set a default Welcome Message. To get started, be sure to read our [documentation on setting the default Welcome Message](https://developer.twitter.com/en/docs/direct-messages/welcome-messages/guides/setting-default-welcome-message). As described there, the first step is creating a Welcome Message and retrieving its Message ID. The second step is creating a Welcome Message Rule using that Message ID. This [Welcome Message script](https://github.com/twitterdev/SnowBotDev/blob/master/scripts/setup_welcome_messages.rb) can help you automate those two steps.
 
 That script references the ```SnowBotDev/app/helpers/generate_direct_message_content.rb``` Snow Bot class, which a few methods for generating the Welcome Message JSON that is sent as a POST request to the direct_messages/welcome_messages/new endpoint:
 
@@ -276,7 +276,7 @@ def generate_welcome_options
   quick_reply
 end
 ```
-![](https://github.com/jimmoffitt/SnowBotDev/blob/master/docs/screenshots/welcome_message.jpg)
+![](https://github.com/twitterdev/SnowBotDev/blob/master/docs/screenshots/welcome_message.jpg)
 
 ## Managing events <a id="managing" class="tall">&nbsp;</a> 
 
@@ -295,7 +295,7 @@ post '/snowbot' do
 end
 ```
 
-The entire app controller code is at [SnowBotDev/app/controllers/snow_bot_dev_app.rb](https://github.com/jimmoffitt/SnowBotDev/blob/master/app/controllers/snow_bot_dev_app.rb).
+The entire app controller code is at [SnowBotDev/app/controllers/snow_bot_dev_app.rb](https://github.com/twitterdev/SnowBotDev/blob/master/app/controllers/snow_bot_dev_app.rb).
 
 We'll split the event management discussion into three parts:
 
@@ -421,7 +421,7 @@ end
 
 Here is where the help contents are built: ```generate_system_help(recipient_id)```
 
-![](https://github.com/jimmoffitt/SnowBotDev/blob/master/docs/screenshots/help.jpg)
+![](https://github.com/twitterdev/SnowBotDev/blob/master/docs/screenshots/help.jpg)
 
 
 *Back* buttons require a bit more metadata to implement. *Back* buttons require context about where they should go to, context on what is the 'parent' location to where the user should be sent. The SnowBot provides *Back* buttons when it is two levels down (first level options don't really need a *Back* button since *Home* takes the user to the top level anyway). So when the SnowBot user is presented their choice of snow reports, snow research link, or a playlist, a *Back* button is provided to return the user to the corresponding list options. 
@@ -561,7 +561,7 @@ https://twitter.com/messages/compose?recipient_id=906948460078698496
 ```
 The SnowBot has such a Tweet pinned to the top of its timeline:
 
-![](https://github.com/jimmoffitt/SnowBotDev/blob/master/docs/screenshots/cta_tweet.jpg)
+![](https://github.com/twitterdev/SnowBotDev/blob/master/docs/screenshots/cta_tweet.jpg)
 
 ### Asking users for location
 
