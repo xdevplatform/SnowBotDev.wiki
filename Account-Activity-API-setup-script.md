@@ -203,7 +203,7 @@ Now, we are ready to update to our production
 ### Error responses <a id="errors" class="tall">&nbsp;</a>
 
 
-+ Only set the consumer key and secret.
++ When you only set the consumer key and secret, you'll likely receive the following message. Include your user access tokens and secret and you should be all set. 
 
 ```
 Setting a webhook configuration...
