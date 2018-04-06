@@ -223,6 +223,7 @@ Error Message: {"errors":[{"code":214,"message":"Webhook URL does not meet the r
 {"code"=>214, "message"=>"Webhook URL does not meet the requirements. Please consult: https://dev.twitter.com/webhooks/securing"}
 ```
 
++ Lack of user permissions, recheck user access token and secret.
 
 ```
 Setting subscription for 'host' account for webhook id: 915795063925387264
