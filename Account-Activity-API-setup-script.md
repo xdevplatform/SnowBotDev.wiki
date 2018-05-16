@@ -209,7 +209,8 @@ Now, we are ready to update to our production
 ### Error responses <a id="errors" class="tall">&nbsp;</a>
 
 
-+ When you only set the consumer key and secret, you'll likely receive the following message. Include your user access tokens and secret and you should be all set. 
++ When you establish and register your webhook URL, you need to include both your app's keys, but also the app owner's Access Tokens. This helps with securing your webhook environment, and may not seem completely intuitive. 
+If you only set the consumer key and secret, you'll likely receive the following message. Include your user access tokens and secret and you should be all set. 
 
 ```
 Setting a webhook configuration...
@@ -219,6 +220,16 @@ Error Message: {"errors":[{"code":261,"message":"Application cannot perform writ
 {"code"=>261, "message"=>"Application cannot perform write actions. Contact Twitter Platform Operations through https://support.twitter.com/forms/platform."}
 ```
 
++ If you are building a DM integration, like every chatbot, you need to make sure your app has Read, Write and Access direct messages permissions enabled. If you only have Read, Write, you'll trigger an error when attempting to set your webhook URL:
+
+```
+Error code: 401 #<Net::HTTPUnauthorized:0x007fd8880043e0>
+Error Message: {"errors":[{"code":32,"message":"Could not authenticate you."}]}
+{"code"=>32, "message"=>"Could not authenticate you."}
+```
+
+
+
 + Failing CRC check.
 
 ```
@@ -227,6 +238,15 @@ POST ERROR occurred with /1.1/account_activity/webhooks.json?url=https%3A%2F%2Fs
 Error code: 400 #<Net::HTTPBadRequest:0x007fe23a197840>
 Error Message: {"errors":[{"code":214,"message":"Webhook URL does not meet the requirements. Please consult: https://dev.twitter.com/webhooks/securing"}]}
 {"code"=>214, "message"=>"Webhook URL does not meet the requirements. Please consult: https://dev.twitter.com/webhooks/securing"}
+```
+
+
+```
+Setting a webhook configuration...
+POST ERROR occurred with /1.1/account_activity/webhooks.json?url=https%3A%2F%2Fpremiumsnowbot.herokuapp.com%2Fsnowbotdev, request:  
+Error code: 400 #<Net::HTTPBadRequest:0x007fd7598043e0>
+Error Message: {"errors":[{"code":215,"message":"Bad Authentication data."}]}
+{"code"=>215, "message"=>"Bad Authentication data."}
 ```
 
 + Lack of user permissions, recheck user access token and secret.
