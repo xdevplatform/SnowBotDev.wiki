@@ -12,10 +12,16 @@
 ## Introduction <a id="intro" class="tall">&nbsp;</a>
 There are several 'plumbing' details that need attention before you can start receiving webhook events in your event consumer application. This script helps automate the fundamental plumbing of the webhook-based Account Activity (AA) API. These are summed up in our ["Security Webhooks"](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/guides/securing-webhooks) and ["Managing webhooks and subscriptions"](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/guides/managing-webhooks-and-subscriptions) documentations. 
 
-Specifically, this script helps with the steps below. See our Account Activity API references ([Standard/Premium](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/api-reference/aaa-standard-all) and [Enterprise](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/api-reference/aaa-enterprise)) for the details. 
+Specifically, this script helps with the steps below. See our Account Activity API references ([Premium/Enterprise](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/api-reference/aaa-premium) and [Enterprise](https://developer.twitter.com/en/docs/accounts-and-users/subscribe-account-activity/api-reference/aaa-enterprise)) for the details. 
 
-Note: this script is currently written to work with the *enterprise* endpoints, the only difference is the URL endpoint details noted below.
+### Premium and enterprise tiers of the Account Activity API
+Note: this script was originally written to work with the *enterprise* endpoints. After the general launch of the premium Account Activity API, it was time to revisit this script and teach it a few 'premium' things...
 
+In terms of the code we'll be reviewing and updating, the main technical difference between premium and enterprise is that the API endpoint/method URLs are different. Premium access is managed with a Twitter developer dashboard, and API URLs contain an ```:env_name``` token that is the same as the 'name' you assigned to your AA API instance's environment. On the other hand, enterprise URLs do not include the :env_name token and instead reference a unique, numeric ```webhook id```.
+
+
+### This script helps you:
+ 
 + Telling Twitter where to send webhook events. This can be a one-time action, but at some point, you will likely need to update the client-side web URL for receiving webhook events. This script manages calls to the API 'set URL' method at these endpoints:
   + Premium: https://api.twitter.com/1.1/account_activity/direct_messages/{:env_name}/webhooks.json 
   + Enterprise: https://api.twitter.com/1.1/account_activity/webhooks.json 
