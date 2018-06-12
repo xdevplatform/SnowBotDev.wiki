@@ -258,3 +258,15 @@ Error code: 401 #<Net::HTTPUnauthorized:0x007f971b6c06d8>
 Error Message: {"errors":[{"code":348,"message":"Client application is not permitted to access this user's webhook subscriptions."}]}
 {"errors":[{"code":348,"message":"Client application is not permitted to access this user's webhook subscriptions."}]}
 ```
+
++ Using premium API tier, setting up a webhook URL that is already in use.
+
+```
+Setting a webhook configuration...
+POST ERROR occurred with /1.1/account_activity/all/snowing/webhooks.json?url=https%3A%2F%2Fsnowbotdev.herokuapp.com%2Fsnowbotdev, request:  
+Error code: 409 #<Net::HTTPConflict:0x007fbecfacdce0>
+Error Message: {"errors":[{"code":355,"message":"This URL is already in use."}]}
+{"code"=>355, "message"=>"This URL is already in use."}
+
+```
+
