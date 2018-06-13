@@ -44,8 +44,7 @@ This example bot has the following features:
     * Links to third-party snow research and information websites. Demonstrates how to present links to external resources via Quick Replies. 
     * Links to Spotify playlists with snow and weather themes.
 * Integrates third-party APIs:
-  * Provides weather data for a user-requested location. Data is retrieved using a WeatherUnderground API.
-  * Provides snow resort reports for a set list of 20 ski resorts using http://www.snocountry.com/.
+    * Provides snow resort reports for a set list of 20 ski resorts using http://www.snocountry.com/.
 * Supports a simple bot navigation framework with common ```help```, ```about```, and ```back``` actions.
 
 ![](https://github.com/twitterdev/SnowBotDev/blob/master/docs/screenshots/snowbot_features.jpg)
