@@ -79,10 +79,10 @@ As described in detail [HERE](https://developer.twitter.com/en/docs/accounts-and
 
 As you develop your chatbot, you'll need to set-up the Account Activity plumbing, and design and generate Direct Messages. Much of these actions can be thought of as one-time set-up tasks, but they are actions you'll likely take again as your chatbot evolves. 
 
-Below are links to two Ruby scripts in support of the SnowBot project. If you are developing in Node, then check out [these helper scripts](TODO).
+Below are links to two Ruby scripts in support of the SnowBot project. If you are developing in Node, then check out [these helper scripts](https://github.com/twitterdev/twitter-webhook-boilerplate-node/tree/master/example_scripts).
 
 * See [this script](https://github.com/twitterdev/SnowBotDev/blob/master/scripts/setup_webhooks.rb) to help with setting up your Account Activity access.
-* See [this script](https://github.com/twitterdev/SnowBotDev/blob/master/scripts/setup_welcome_messages.rb) to help with managing your Welcome Messages. "As an AA API client, I need to a tool to update my default Welcome Message. I need to set one up to get started, and also will update it as my bot evolves and add new features." 
+* See [this script](https://github.com/twitterdev/SnowBotDev/blob/master/scripts/setup_welcome_messages.rb) to help with managing your Welcome Messages. "As an AA API client, I need a tool to update my default Welcome Message. I need to set one up to get started, and also will update it as my bot evolves and add new features." 
 
 ## Building webhook consumer <a id="webhook-consumer" class="tall">&nbsp;</a>
 
